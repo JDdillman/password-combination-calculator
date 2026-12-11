@@ -1,1028 +1,419 @@
+hi
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Password Combination Calculator</title>
 
 <style>
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-:root {
-    --background: #080f1d;
-    --panel: #111d30;
-    --border: #263951;
-    --blue: #3985ff;
-    --teal: #20d6bd;
-    --text: #f1f5fb;
-    --muted: #9aabc0;
-    --danger: #ff737d;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background:
-        radial-gradient(circle at 15% 10%, rgba(36,105,210,.16), transparent 35%),
-        radial-gradient(circle at 90% 70%, rgba(21,190,169,.09), transparent 35%),
-        var(--background);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 35px 20px;
-    line-height: 1.6;
+    margin: 0;
+    padding: 30px 15px;
+    font-family: Arial, sans-serif;
+    background: #08111f;
+    color: #eaf2ff;
 }
 
 .container {
-    max-width: 1100px;
+    max-width: 950px;
     margin: auto;
 }
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 40px;
-    padding-bottom: 22px;
-    border-bottom: 1px solid var(--border);
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.brand-icon {
-    width: 46px;
-    height: 46px;
-    background: rgba(57,133,255,.15);
-    border: 1px solid rgba(57,133,255,.35);
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    font-size: 24px;
-}
-
-.brand-name {
-    font-size: 17px;
-    font-weight: bold;
-}
-
-.brand-subtitle {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.status {
-    color: var(--teal);
-    border: 1px solid rgba(32,214,189,.3);
-    background: rgba(32,214,189,.08);
-    padding: 7px 13px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.hero {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
-.eyebrow {
-    color: var(--teal);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.hero h1 {
-    font-size: clamp(30px,5vw,43px);
-    line-height: 1.2;
-    margin-bottom: 14px;
-}
-
-.hero h1 span {
-    color: var(--teal);
-}
-
-.hero p {
-    max-width: 650px;
-    margin: auto;
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.calculator-grid {
-    display: grid;
-    grid-template-columns: .9fr 1.1fr;
-    gap: 22px;
-    align-items: start;
-}
-
-.panel, .concept-panel {
-    background: rgba(17,29,48,.96);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 25px;
-}
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    margin-bottom: 22px;
-}
-
-.section-number {
-    width: 31px;
-    height: 31px;
-    background: rgba(57,133,255,.15);
-    color: #78aaff;
-    border-radius: 9px;
-    display: grid;
-    place-items: center;
-    font-size: 14px;
-    font-weight: bold;
-    flex-shrink: 0;
-}
-
-.section-heading h2 {
-    font-size: 18px;
-}
-
-.section-description {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.input-label {
-    display: block;
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 9px;
-}
-
-.password-input {
-    width: 100%;
-    background: #0a1526;
-    border: 1px solid var(--border);
-    color: white;
-    padding: 15px;
-    border-radius: 9px;
-    font-size: 18px;
-    outline: none;
-}
-
-.password-input:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(57,133,255,.13);
-}
-
-.input-help {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 8px;
-}
-
-.character-list {
-    display: grid;
-    gap: 11px;
-}
-
-.character-option {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-    padding: 14px;
-    border: 1px solid var(--border);
-    background: #0c1829;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all .2s ease;
-}
-
-.character-option:hover {
-    background: #142640;
-    border-color: var(--blue);
-    transform: translateY(-2px);
-}
-
-.character-option:has(input:checked) {
-    border-color: var(--teal);
-    background: rgba(32,214,189,.07);
-}
-
-.character-option input {
-    width: 18px;
-    height: 18px;
-    margin-top: 3px;
-    accent-color: var(--teal);
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-.character-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.character-title {
-    font-size: 14px;
-    font-weight: bold;
-    display: block;
-}
-
-.character-set {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
-    overflow-wrap: anywhere;
-    margin-top: 4px;
-}
-
-.character-count {
-    color: var(--teal);
-    font-size: 12px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-/* OPTIONS */
-
-.settings-list {
-    display: grid;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.setting-option {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 15px;
-    background: rgba(57,133,255,.08);
-    border: 1px solid rgba(57,133,255,.35);
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background .2s;
-}
-
-.setting-option:hover {
-    background: rgba(57,133,255,.14);
-}
-
-.setting-option input {
-    width: 19px;
-    height: 19px;
-    margin-top: 3px;
-    accent-color: var(--teal);
-    flex-shrink: 0;
-    cursor: pointer;
-}
-
-.setting-title {
-    font-size: 13px;
-    font-weight: bold;
-    display: block;
-}
-
-.setting-description {
-    font-size: 12px;
-    color: var(--muted);
-    display: block;
-    margin-top: 5px;
-}
-
-.calculate-button {
-    width: 100%;
-    margin-top: 22px;
-    padding: 15px;
-    border: none;
-    border-radius: 9px;
-    background: linear-gradient(110deg,#2877ec,#3462d7);
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all .2s ease;
-}
-
-.calculate-button:hover {
-    background: linear-gradient(110deg,#4690ff,#4777ed);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(57,133,255,.2);
-}
-
-.error {
-    color: var(--danger);
-    font-size: 13px;
-    margin-top: 12px;
-    font-weight: bold;
-}
-
-.result {
-    display: none;
-    margin-top: 10px;
-    animation: fadeIn .4s ease;
-}
-
-.result.show {
-    display: block;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.result-card {
-    padding: 27px;
-    border: 1px solid rgba(32,214,189,.35);
-    border-radius: 14px;
-    background: linear-gradient(140deg,
-        rgba(32,214,189,.10),
-        rgba(57,133,255,.09));
-    text-align: center;
-}
-
-.result-label {
-    color: var(--teal);
-    font-size: 12px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-}
-
-.total {
-    font-size: clamp(25px,5vw,38px);
-    font-weight: bold;
-    color: white;
-    overflow-wrap: anywhere;
-    line-height: 1.3;
-    margin: 15px 0 8px;
-}
-
-.result-caption {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.result-details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 15px;
-}
-
-.detail-card {
-    padding: 15px;
-    background: #0b1728;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-}
-
-.detail-label {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.detail-value {
-    color: var(--teal);
-    font-size: 20px;
-    font-weight: bold;
-    margin-top: 5px;
-    overflow-wrap: anywhere;
-}
-
-.explanation-panel {
-    margin-top: 15px;
-    padding: 22px;
-    background: #0b1728;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-}
-
-.explanation-panel h3 {
-    font-size: 16px;
-    margin-bottom: 13px;
-}
-
-.formula-box {
-    text-align: center;
-    padding: 18px;
-    background: rgba(57,133,255,.09);
-    border: 1px solid rgba(57,133,255,.25);
-    border-radius: 9px;
-    margin-bottom: 15px;
-}
-
-.formula {
-    font-size: 23px;
-    font-weight: bold;
-    color: var(--teal);
-    overflow-wrap: anywhere;
-}
-
-.formula-values {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 7px;
-    overflow-wrap: anywhere;
-}
-
-.explanation-text {
-    color: #c1cede;
-    font-size: 13px;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-}
-
-.selected-categories {
-    margin-top: 14px;
-    padding-top: 13px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.9;
-    overflow-wrap: anywhere;
-}
-
-.concept-panel {
-    margin-top: 22px;
-}
-
-.concept-panel h2 {
-    font-size: 18px;
+header h1 {
+    color: #48d9cf;
+    font-size: 32px;
     margin-bottom: 10px;
 }
 
-.concept-panel p {
-    color: #c1cede;
-    font-size: 14px;
-    line-height: 1.8;
+header p {
+    color: #a9bad0;
+    line-height: 1.6;
 }
 
-.concept-highlight {
-    color: var(--teal);
+.panel {
+    background: #111e30;
+    border: 1px solid #263b55;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+h2 {
+    color: #48d9cf;
+    margin-top: 0;
+}
+
+h3 {
+    color: #79c9ff;
+}
+
+label {
+    display: block;
+    margin: 12px 0;
+    color: #eaf2ff;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    background: #091525;
+    color: white;
+    border: 1px solid #45617e;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+input[type="checkbox"] {
+    accent-color: #48d9cf;
+    margin-right: 9px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+}
+
+.option {
+    background: #172940;
+    border: 1px solid #304761;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    background: #12b8ad;
+    color: #06121e;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
     font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #48d9cf;
+    transform: translateY(-2px);
+}
+
+.result-number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #48d9cf;
+    overflow-wrap: anywhere;
+    margin: 15px 0;
+}
+
+.formula {
+    background: #091525;
+    border-left: 4px solid #48d9cf;
+    border-radius: 6px;
+    padding: 14px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+.breakdown-item {
+    background: #172940;
+    border: 1px solid #304761;
+    padding: 13px;
+    border-radius: 8px;
+    margin: 10px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.total-line {
+    color: #48d9cf;
+    font-weight: bold;
+}
+
+.warning {
+    color: #ffb86b;
+    background: #382b1b;
+    border: 1px solid #77522b;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.muted {
+    color: #a9bad0;
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none;
 }
 
 footer {
     text-align: center;
-    margin-top: 35px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 12px;
-}
-
-@media (max-width:750px) {
-    body {
-        padding: 20px 13px;
-    }
-
-    header {
-        margin-bottom: 30px;
-    }
-
-    .calculator-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .panel {
-        padding: 20px;
-    }
-
-    .hero h1 {
-        font-size: 31px;
-    }
-
-    .result-card {
-        padding: 20px 12px;
-    }
-}
-
-@media (max-width:420px) {
-    .brand-name {
-        font-size: 14px;
-    }
-
-    .status {
-        font-size: 10px;
-        padding: 6px 9px;
-    }
-
-    .result-details {
-        grid-template-columns: 1fr;
-    }
-
-    .character-option {
-        padding: 12px;
-    }
+    color: #8498b0;
+    margin-top: 30px;
+    font-size: 13px;
 }
 </style>
-
 </head>
 
 <body>
-
 <div class="container">
 
 <header>
-    <div class="brand">
-        <div class="brand-icon">🛡️</div>
-        <div>
-            <div class="brand-name">PASSWORD LAB</div>
-            <div class="brand-subtitle">Discrete Mathematics Project</div>
-        </div>
-    </div>
-
-    <div class="status">● CALCULATOR READY</div>
+    <h1>Password Combination Calculator</h1>
+    <p>
+        Explore password possibilities using the Fundamental Counting
+        Principle and the Complement Rule.
+    </p>
 </header>
 
-
-<section class="hero">
-    <div class="eyebrow">
-        Math 1071 · Fundamental Counting Principle
-    </div>
-
-    <h1>
-        Password Combination <span>Calculator</span>
-    </h1>
-
-    <p>
-        Explore how password length, character selection,
-        repetition, and category requirements affect the
-        number of possible combinations.
-    </p>
-</section>
-
-
-<main>
-
-<div class="calculator-grid">
-
 <section class="panel">
+    <h2>1. Password Settings</h2>
 
-    <div class="section-heading">
-        <div class="section-number">01</div>
-        <div>
-            <h2>Password Length</h2>
-            <p class="section-description">
-                Choose the number of positions.
-            </p>
-        </div>
-    </div>
-
-    <label for="passwordLength" class="input-label">
-        Enter Password Length
+    <label for="passwordLength">
+        Password Length
+        <input type="number" id="passwordLength"
+               min="1" max="100" value="8">
     </label>
 
-    <input
-        type="number"
-        id="passwordLength"
-        class="password-input"
-        min="1"
-        max="100"
-        value="8"
-    >
+    <h3>Select Character Categories</h3>
 
-    <p class="input-help">
-        Enter a whole number between 1 and 100.
-    </p>
-
-
-    <div class="section-heading" style="margin-top:30px;">
-        <div class="section-number">02</div>
-        <div>
-            <h2>Character Categories</h2>
-            <p class="section-description">
-                Select the characters that are allowed.
-            </p>
-        </div>
-    </div>
-
-
-    <div class="character-list">
-
-        <label class="character-option">
+    <div class="category-grid">
+        <label class="option">
             <input type="checkbox" id="lowercase" checked>
-            <span class="character-info">
-                <span class="character-title">Lowercase Letters</span>
-                <span class="character-set">
-                    abcdefghijklmnopqrstuvwxyz
-                </span>
-            </span>
-            <span class="character-count">26</span>
+            Lowercase Letters (26)
         </label>
 
-        <label class="character-option">
+        <label class="option">
             <input type="checkbox" id="uppercase" checked>
-            <span class="character-info">
-                <span class="character-title">Uppercase Letters</span>
-                <span class="character-set">
-                    ABCDEFGHIJKLMNOPQRSTUVWXYZ
-                </span>
-            </span>
-            <span class="character-count">26</span>
+            Uppercase Letters (26)
         </label>
 
-        <label class="character-option">
+        <label class="option">
             <input type="checkbox" id="numbers" checked>
-            <span class="character-info">
-                <span class="character-title">Numbers</span>
-                <span class="character-set">
-                    0123456789
-                </span>
-            </span>
-            <span class="character-count">10</span>
+            Numbers (10)
         </label>
 
-        <label class="character-option">
-            <input type="checkbox" id="special" checked>
-            <span class="character-info">
-                <span class="character-title">Special Characters</span>
-                <span class="character-set">
-                    !@#$%^&amp;*()-_=+[]{};:,.?
-                </span>
-            </span>
-            <span class="character-count">23</span>
+        <label class="option">
+            <input type="checkbox" id="special">
+            Special Characters (23)
         </label>
-
     </div>
 
+    <h3>Additional Options</h3>
 
-    <!-- CALCULATION SETTINGS -->
+    <label class="option">
+        <input type="checkbox" id="allowRepeats" checked>
+        Allow repeated characters
+    </label>
 
-    <div class="section-heading" style="margin-top:28px;">
-        <div class="section-number">03</div>
-        <div>
-            <h2>Calculation Settings</h2>
-            <p class="section-description">
-                Customize the password rules.
-            </p>
-        </div>
-    </div>
+    <label class="option">
+        <input type="checkbox" id="requireCategories">
+        Require at least one character from every selected category
+    </label>
 
-
-    <div class="settings-list">
-
-        <!-- REPEATING CHARACTERS -->
-
-        <label class="setting-option">
-
-            <input
-                type="checkbox"
-                id="allowRepeats"
-                checked
-            >
-
-            <span>
-                <span class="setting-title">
-                    Allow Repeated Characters
-                </span>
-
-                <span class="setting-description">
-                    When enabled, the same character can appear
-                    multiple times in a password. Turn this off
-                    to prevent character repetition.
-                </span>
-            </span>
-
-        </label>
-
-
-        <!-- REQUIRED CATEGORIES -->
-
-        <label class="setting-option">
-
-            <input
-                type="checkbox"
-                id="requireCategories"
-            >
-
-            <span>
-                <span class="setting-title">
-                    Require Every Selected Category
-                </span>
-
-                <span class="setting-description">
-                    When enabled, the password must contain
-                    at least one character from every selected
-                    category.
-                </span>
-            </span>
-
-        </label>
-
-    </div>
-
-
-    <button
-        type="button"
-        class="calculate-button"
-        id="calculateButton"
-    >
-        Calculate Combinations →
+    <button onclick="calculateCombinations()">
+        Calculate Password Combinations
     </button>
 
-    <p id="errorMessage" class="error" role="alert"></p>
-
+    <div id="error" class="warning hidden"></div>
 </section>
 
+<section class="panel hidden" id="results">
+    <h2>2. Calculation Results</h2>
 
-<!-- RESULTS -->
+    <p class="muted">Total possible password combinations:</p>
 
-<section class="panel">
+    <div class="result-number" id="totalResult"></div>
 
-    <div class="section-heading">
-        <div class="section-number">04</div>
-        <div>
-            <h2>Calculation Results</h2>
-            <p class="section-description">
-                Your mathematical results appear here.
-            </p>
-        </div>
-    </div>
+    <div class="formula" id="basicFormula"></div>
 
-
-    <div id="result" class="result" aria-live="polite">
-
-        <div class="result-card">
-            <div class="result-label">
-                Total Possible Combinations
-            </div>
-
-            <div id="total" class="total"></div>
-
-            <div class="result-caption">
-                Possible passwords using your selections
-            </div>
-        </div>
-
-
-        <div class="result-details">
-
-            <div class="detail-card">
-                <div class="detail-label">
-                    Available Characters (C)
-                </div>
-                <div id="characterCount" class="detail-value"></div>
-            </div>
-
-            <div class="detail-card">
-                <div class="detail-label">
-                    Password Length (L)
-                </div>
-                <div id="lengthDisplay" class="detail-value"></div>
-            </div>
-
-        </div>
-
-
-        <div class="explanation-panel">
-
-            <h3>Mathematical Breakdown</h3>
-
-            <div class="formula-box">
-                <div id="formula" class="formula"></div>
-                <div id="formulaValues" class="formula-values"></div>
-            </div>
-
-            <div id="explanation" class="explanation-text"></div>
-
-            <div
-                id="selectedCategories"
-                class="selected-categories"
-            ></div>
-
-        </div>
-
-    </div>
-
-
-    <div id="emptyMessage">
-
-        <p style="color:var(--muted);font-size:14px;line-height:1.8;">
-            Configure your password length and character
-            categories, then click the calculate button
-            to see the total number of possible combinations.
-        </p>
-
-        <div style="
-            margin-top:25px;
-            padding:22px;
-            text-align:center;
-            border:1px dashed var(--border);
-            border-radius:10px;
-            color:var(--muted);
-        ">
-            <div style="font-size:34px;margin-bottom:10px;">
-                ∑
-            </div>
-            <div style="font-size:13px;">
-                Your calculation will appear here.
-            </div>
-        </div>
-
-    </div>
-
+    <div id="settingsSummary" class="muted"></div>
 </section>
 
-</div>
-
-
-<section class="concept-panel">
-
-    <h2>Understanding the Mathematics</h2>
+<section class="panel hidden" id="countingSection">
+    <h2>3. Fundamental Counting Principle</h2>
 
     <p>
-        The <span class="concept-highlight">
-        Fundamental Counting Principle</span> states that
-        when multiple independent choices are made, the
-        total number of possible outcomes is found by
-        multiplying the number of choices at each step.
+        The Fundamental Counting Principle states that when multiple
+        independent choices are made, the number of possible outcomes
+        is found by multiplying the number of choices at each step.
     </p>
 
-    <p style="margin-top:12px;">
-        When repeated characters are allowed, each position
-        has the same number of choices. The formula is
-        C raised to the power of L.
-    </p>
-
-    <p style="margin-top:12px;">
-        When repeated characters are not allowed, each
-        character used reduces the choices available for
-        the next position. This uses permutations.
-    </p>
-
-    <p style="margin-top:12px;">
-        When category requirements are enabled, we use
-        the complement rule and inclusion-exclusion
-        principle to count only passwords that contain
-        every selected category.
-    </p>
-
-    <p style="
-        margin-top:15px;
-        padding:13px;
-        background:rgba(32,214,189,.07);
-        border-left:3px solid var(--teal);
-        border-radius:5px;
-    ">
-        <strong>Important assumptions:</strong>
-        Any selected character can be used in any position.
-        Category requirements apply to every selected category.
-        Character repetition depends on the selected setting.
-    </p>
-
+    <div class="formula" id="countingExplanation"></div>
 </section>
 
-</main>
+<section class="panel hidden" id="complementSection">
+    <h2>4. Complement Rule Breakdown</h2>
 
+    <p>
+        The Complement Rule allows us to find the number of outcomes
+        that meet a requirement by subtracting the outcomes that do
+        not meet that requirement from the total.
+    </p>
+
+    <div class="formula">
+        <strong>Complement Rule:</strong><br>
+        Required outcomes = Total outcomes - Outcomes that do not
+        meet the requirement.
+    </div>
+
+    <p class="muted">
+        In this calculator, the excluded groups can overlap. For
+        example, a password missing lowercase letters might also
+        be missing uppercase letters. Inclusion-Exclusion corrects
+        for these overlaps.
+    </p>
+
+    <h3>Step 1: Calculate All Possible Passwords</h3>
+    <div class="breakdown-item" id="complementTotal"></div>
+
+    <h3>Step 2: Subtract Passwords Missing Categories</h3>
+    <div id="complementTerms"></div>
+
+    <h3>Step 3: Combine the Calculations</h3>
+    <div class="formula" id="complementFormula"></div>
+
+    <h3>Final Result</h3>
+    <div class="result-number" id="complementAnswer"></div>
+
+    <p class="muted" id="complementExplanation"></p>
+</section>
+
+<section class="panel hidden" id="detailsSection">
+    <h2>5. Character Set Details</h2>
+    <div id="characterDetails" class="muted"></div>
+</section>
+
+<section class="panel">
+    <h2>How the Mathematics Works</h2>
+
+    <h3>Fundamental Counting Principle</h3>
+    <p class="muted">
+        When characters can repeat, the total number of passwords is
+        calculated by raising the number of available characters to
+        the password length.
+    </p>
+
+    <div class="formula">
+        Repetition allowed: C<sup>L</sup>
+    </div>
+
+    <p class="muted">
+        When characters cannot repeat, the number of available
+        choices decreases after each character is selected.
+    </p>
+
+    <div class="formula">
+        No repetition: P(C,L) = C! / (C-L)!
+    </div>
+
+    <h3>Complement Rule</h3>
+    <p class="muted">
+        When every selected category is required, the calculator
+        starts with all possible passwords and removes passwords
+        that are missing one or more required categories.
+    </p>
+
+    <div class="formula">
+        Required outcomes = Total outcomes - Invalid outcomes
+    </div>
+
+    <p class="muted">
+        Inclusion-Exclusion is used to correctly account for
+        passwords that are missing multiple categories.
+    </p>
+</section>
 
 <footer>
-
-    <p>Password Combination Calculator</p>
-
-    <p style="margin-top:5px;">
-        Math 1071 Discrete Mathematics Final Project Part II
-    </p>
-
-    <p style="margin-top:12px;">
-        This calculator demonstrates mathematical combinations.
-        It does not measure actual password security or predict
-        password cracking time.
-    </p>
-
+    Math 1071 Discrete Mathematics Project
 </footer>
 
 </div>
 
-
 <script>
-
-/* ==================================
-   PERMUTATIONS
-
-   P(n,r) = n! / (n-r)!
-================================== */
-
-function permutations(n, r) {
-
-    if (n < r || n < 0) {
-        return 0n;
+const categories = [
+    {
+        id: "lowercase",
+        name: "Lowercase letters",
+        count: 26,
+        characters: "abcdefghijklmnopqrstuvwxyz"
+    },
+    {
+        id: "uppercase",
+        name: "Uppercase letters",
+        count: 26,
+        characters: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    },
+    {
+        id: "numbers",
+        name: "Numbers",
+        count: 10,
+        characters: "0123456789"
+    },
+    {
+        id: "special",
+        name: "Special characters",
+        count: 23,
+        characters: "!@#$%^&*()-_=+[]{};:,.?"
     }
+];
+
+function permutations(n, length) {
+    if (length > n) return 0n;
 
     let result = 1n;
 
-    for (let i = 0; i < r; i++) {
+    for (let i = 0; i < length; i++) {
         result *= BigInt(n - i);
     }
 
     return result;
 }
 
-
-/* ==================================
-   COUNT ALL PASSWORDS
-
-   Repetition ON: n^r
-   Repetition OFF: P(n,r)
-================================== */
-
-function countPasswords(n, length, allowRepeats) {
-
+function countPasswords(characterCount, length, allowRepeats) {
     if (allowRepeats) {
-        return BigInt(n) ** BigInt(length);
+        if (characterCount === 0) return 0n;
+
+        return BigInt(characterCount) ** BigInt(length);
     }
 
-    return permutations(n, length);
+    return permutations(characterCount, length);
 }
 
+function formatNumber(number) {
+    return number.toLocaleString("en-US");
+}
 
-/* ==================================
-   INCLUSION-EXCLUSION
-
-   Counts passwords that contain
-   at least one character from
-   every selected category.
-================================== */
-
-function countRequiredCategories(
-    categories,
-    length,
-    allowRepeats
-) {
-
-    const totalCharacters = categories.reduce(
-        (sum, category) => sum + category.count,
-        0
-    );
-
-    const numberOfCategories = categories.length;
-
-    let result = 0n;
-
-    for (
-        let mask = 0;
-        mask < (1 << numberOfCategories);
-        mask++
-    ) {
-
-        let excludedCharacters = 0;
-        let numberExcluded = 0;
-
-        for (let i = 0; i < numberOfCategories; i++) {
-
-            if (mask & (1 << i)) {
-
-                excludedCharacters += categories[i].count;
-                numberExcluded++;
-
-            }
-
-        }
-
-        const remainingCharacters =
-            totalCharacters - excludedCharacters;
-
-        const possibilities = countPasswords(
-            remainingCharacters,
-            length,
-            allowRepeats
-        );
-
-        if (numberExcluded % 2 === 0) {
-            result += possibilities;
-        } else {
-            result -= possibilities;
-        }
-
+function powerText(base, exponent, allowRepeats) {
+    if (allowRepeats) {
+        return `${base}^${exponent}`;
     }
 
-    return result;
+    return `P(${base}, ${exponent})`;
 }
-
-
-/* ==================================
-   MAIN CALCULATOR
-================================== */
 
 function calculateCombinations() {
+    const error = document.getElementById("error");
+    const results = document.getElementById("results");
+
+    error.classList.add("hidden");
+    results.classList.add("hidden");
 
     const length = Number(
         document.getElementById("passwordLength").value
@@ -1034,295 +425,223 @@ function calculateCombinations() {
     const requireCategories =
         document.getElementById("requireCategories").checked;
 
-    const errorMessage =
-        document.getElementById("errorMessage");
-
-    const resultDisplay =
-        document.getElementById("result");
-
-    const emptyMessage =
-        document.getElementById("emptyMessage");
-
-
-    // Character category definitions.
-
-    const allCategories = [
-
-        {
-            id: "lowercase",
-            name: "Lowercase Letters",
-            count: 26
-        },
-
-        {
-            id: "uppercase",
-            name: "Uppercase Letters",
-            count: 26
-        },
-
-        {
-            id: "numbers",
-            name: "Numbers",
-            count: 10
-        },
-
-        {
-            id: "special",
-            name: "Special Characters",
-            count: 23
-        }
-
-    ];
-
-
-    // Find selected categories.
-
-    const selectedCategories = allCategories.filter(
-        category =>
-            document.getElementById(category.id).checked
+    const selectedCategories = categories.filter(category =>
+        document.getElementById(category.id).checked
     );
 
+    function showError(message) {
+        error.textContent = message;
+        error.classList.remove("hidden");
+    }
 
-    // Calculate total available characters.
+    if (!Number.isInteger(length) || length < 1 || length > 100) {
+        showError("Enter a whole-number password length between 1 and 100.");
+        return;
+    }
 
-    const characterCount = selectedCategories.reduce(
-        (sum, category) => sum + category.count,
-        0
+    if (selectedCategories.length === 0) {
+        showError("Please select at least one character category.");
+        return;
+    }
+
+    const totalCharacters = selectedCategories.reduce(
+        (sum, category) => sum + category.count, 0
     );
 
-
-    errorMessage.textContent = "";
-
-
-    // Validate password length.
-
-    if (
-        !Number.isInteger(length) ||
-        length < 1 ||
-        length > 100
-    ) {
-
-        errorMessage.textContent =
-            "Please enter a whole-number password length between 1 and 100.";
-
-        resultDisplay.classList.remove("show");
-        emptyMessage.style.display = "block";
-
+    if (!allowRepeats && length > totalCharacters) {
+        showError(
+            "Password length cannot exceed the number of available characters when repetition is disabled."
+        );
         return;
     }
 
+    const total = countPasswords(
+        totalCharacters,
+        length,
+        allowRepeats
+    );
 
-    // Validate character selection.
-
-    if (characterCount === 0) {
-
-        errorMessage.textContent =
-            "Please select at least one character category.";
-
-        resultDisplay.classList.remove("show");
-        emptyMessage.style.display = "block";
-
-        return;
-    }
-
-
-    // Validate length when repetition is disabled.
-
-    if (!allowRepeats && length > characterCount) {
-
-        errorMessage.textContent =
-            "Password length cannot exceed the number of available characters when repetition is disabled.";
-
-        resultDisplay.classList.remove("show");
-        emptyMessage.style.display = "block";
-
-        return;
-    }
-
-
-    // Calculate combinations.
-
-    let combinations;
-
-    let formulaText;
-
-    let explanationText;
-
+    let answer = total;
+    let formulaText = "";
+    let countingExplanation = "";
 
     if (requireCategories) {
-
-        // Every selected category must appear.
-
-        combinations = countRequiredCategories(
+        const result = calculateRequiredCategories(
             selectedCategories,
             length,
             allowRepeats
         );
 
-        formulaText = "Inclusion-Exclusion";
-
-        explanationText =
-            "Every selected character category must appear " +
-            "at least once. We begin with all possible passwords " +
-            "and subtract passwords missing selected categories. " +
-            "We add back overlapping groups when necessary. " +
-            "This uses the inclusion-exclusion principle. ";
-
-
+        answer = result.answer;
+        formulaText = result.formula;
+        countingExplanation =
+            "The calculator first counts all possible passwords, then uses the Complement Rule and Inclusion-Exclusion to remove passwords that do not contain every selected category.";
     } else {
+        formulaText = allowRepeats
+            ? `${totalCharacters}^${length} = ${formatNumber(total)}`
+            : `P(${totalCharacters}, ${length}) = ${formatNumber(total)}`;
 
-        // No category is required.
+        countingExplanation = allowRepeats
+            ? `There are ${totalCharacters} available characters for each of the ${length} positions. The Fundamental Counting Principle gives ${totalCharacters} multiplied by itself ${length} times.`
+            : `There are ${totalCharacters} choices for the first position, ${totalCharacters - 1} for the second, and so on. The number of possible ordered passwords is calculated using permutations.`;
+    }
 
-        combinations = countPasswords(
-            characterCount,
+    document.getElementById("totalResult").textContent =
+        formatNumber(answer);
+
+    document.getElementById("basicFormula").innerHTML =
+        `<strong>Calculation:</strong><br>${formulaText}`;
+
+    document.getElementById("settingsSummary").textContent =
+        `Password length: ${length} | Available characters: ${totalCharacters} | Repetition: ${allowRepeats ? "Allowed" : "Not allowed"} | Every selected category required: ${requireCategories ? "Yes" : "No"}`;
+
+    document.getElementById("countingExplanation").textContent =
+        countingExplanation;
+
+    document.getElementById("characterDetails").innerHTML =
+        selectedCategories.map(category =>
+            `<div class="breakdown-item">
+                <strong>${category.name}:</strong>
+                ${category.count} characters
+            </div>`
+        ).join("");
+
+    document.getElementById("countingSection").classList.remove("hidden");
+    document.getElementById("detailsSection").classList.remove("hidden");
+    results.classList.remove("hidden");
+
+    const complementSection =
+        document.getElementById("complementSection");
+
+    if (requireCategories) {
+        complementSection.classList.remove("hidden");
+
+        document.getElementById("complementAnswer").textContent =
+            formatNumber(answer);
+
+        document.getElementById("complementExplanation").textContent =
+            `There are ${formatNumber(total)} total possible passwords. After removing passwords that fail one or more category requirements and correcting for overlapping excluded groups, ${formatNumber(answer)} valid passwords remain.`;
+    } else {
+        complementSection.classList.add("hidden");
+    }
+}
+
+function calculateRequiredCategories(
+    selectedCategories,
+    length,
+    allowRepeats
+) {
+    const totalCharacters = selectedCategories.reduce(
+        (sum, category) => sum + category.count, 0
+    );
+
+    const total = countPasswords(
+        totalCharacters,
+        length,
+        allowRepeats
+    );
+
+    let answer = 0n;
+    let formulaParts = [];
+    let breakdown = [];
+
+    // Each mask represents a group of categories that are missing.
+    // Inclusion-Exclusion corrects for overlapping excluded groups.
+
+    const numberOfCategories = selectedCategories.length;
+    const combinations = 1 << numberOfCategories;
+
+    for (let mask = 0; mask < combinations; mask++) {
+        let excludedCharacters = 0;
+        let missingNames = [];
+        let numberMissing = 0;
+
+        for (let i = 0; i < numberOfCategories; i++) {
+            if (mask & (1 << i)) {
+                excludedCharacters += selectedCategories[i].count;
+                missingNames.push(selectedCategories[i].name);
+                numberMissing++;
+            }
+        }
+
+        const remainingCharacters =
+            totalCharacters - excludedCharacters;
+
+        const term = countPasswords(
+            remainingCharacters,
             length,
             allowRepeats
         );
 
-        if (allowRepeats) {
+        const sign = numberMissing % 2 === 0 ? 1n : -1n;
 
-            formulaText = "C^L";
+        answer += sign * term;
 
-            explanationText =
-                "Each password position has " +
-                characterCount +
-                " available character choices. Since repetition " +
-                "is allowed, the same character can be selected " +
-                "more than once. We calculate C raised to L. ";
+        if (numberMissing === 0) {
+            formulaParts.push(
+                `${powerText(totalCharacters, length, allowRepeats)}`
+            );
 
+            breakdown.push(
+                `<div class="breakdown-item">
+                    <strong>Total possible passwords:</strong><br>
+                    ${powerText(totalCharacters, length, allowRepeats)}
+                    = ${formatNumber(term)}
+                </div>`
+            );
         } else {
+            const operation = numberMissing % 2 === 1
+                ? "Subtract"
+                : "Add back";
 
-            formulaText = "P(C,L)";
+            const missingDescription = missingNames.join(" and ");
 
-            explanationText =
-                "Characters cannot repeat. The first position " +
-                "has " + characterCount +
-                " choices, the second has one fewer, and each " +
-                "following position has one fewer choice. " +
-                "We use permutations. ";
+            formulaParts.push(
+                `${numberMissing % 2 === 1 ? "-" : "+"} ${powerText(remainingCharacters, length, allowRepeats)}`
+            );
 
+            breakdown.push(
+                `<div class="breakdown-item">
+                    <strong>${operation}:</strong> Passwords missing
+                    ${missingDescription}.<br>
+                    Remaining character choices: ${remainingCharacters}<br>
+                    ${powerText(remainingCharacters, length, allowRepeats)}
+                    = ${formatNumber(term)}
+                </div>`
+            );
         }
-
     }
 
+    document.getElementById("complementTotal").innerHTML =
+        `All selected character categories provide ${totalCharacters}
+        possible characters.<br>
+        ${powerText(totalCharacters, length, allowRepeats)}
+        = <strong>${formatNumber(total)}</strong> total passwords.`;
 
-    // Add repetition explanation.
+    document.getElementById("complementTerms").innerHTML =
+        breakdown.slice(1).join("");
 
-    explanationText += allowRepeats
-        ? "Repeated characters are allowed."
-        : "Repeated characters are not allowed.";
+    document.getElementById("complementFormula").innerHTML =
+        `<strong>Inclusion-Exclusion calculation:</strong><br>
+        ${formulaParts.join(" ")}<br>
+        = ${formatNumber(answer)} valid passwords`;
 
-
-    // Display results.
-
-    document.getElementById("total").textContent =
-        combinations.toLocaleString("en-US");
-
-    document.getElementById("characterCount").textContent =
-        characterCount;
-
-    document.getElementById("lengthDisplay").textContent =
-        length;
-
-
-    // Display formula details.
-
-    if (requireCategories) {
-
-        document.getElementById("formulaValues").textContent =
-            (allowRepeats
-                ? "Powers with inclusion-exclusion"
-                : "Permutations with inclusion-exclusion");
-
-    } else if (allowRepeats) {
-
-        document.getElementById("formulaValues").textContent =
-            characterCount + "^" + length;
-
-    } else {
-
-        document.getElementById("formulaValues").textContent =
-            "P(" + characterCount + ", " + length + ")";
-
-    }
-
-
-    document.getElementById("formula").textContent =
-        formulaText;
-
-    if (combinations === 0n) {
-        explanationText +=
-            " No valid passwords are possible with these requirements.";
-    } else {
-        explanationText +=
-            " The total number of valid passwords is " +
-            combinations.toLocaleString("en-US") + ".";
-    }
-
-    document.getElementById("explanation").textContent =
-        explanationText;
-
-
-    // Display selected categories and settings.
-
-    const categoryDetails = selectedCategories.map(
-        category =>
-            category.name + ": " + category.count
-    );
-
-    let categoryHTML =
-        "<strong>Selected Character Categories:</strong><br>" +
-        categoryDetails.join("<br>");
-
-    categoryHTML +=
-        "<br><strong>Total Available Characters: " +
-        characterCount + "</strong>";
-
-    categoryHTML +=
-        "<br><strong>Repeated Characters: " +
-        (allowRepeats ? "Allowed" : "Not Allowed") +
-        "</strong>";
-
-    categoryHTML +=
-        "<br><strong>Category Requirement: " +
-        (requireCategories ? "Required" : "Optional") +
-        "</strong>";
-
-    document.getElementById("selectedCategories").innerHTML =
-        categoryHTML;
-
-
-    // Display results.
-
-    emptyMessage.style.display = "none";
-
-    resultDisplay.classList.remove("show");
-
-    void resultDisplay.offsetWidth;
-
-    resultDisplay.classList.add("show");
-
+    return {
+        answer: answer,
+        formula: `Complement Rule with Inclusion-Exclusion:<br>
+        ${formulaParts.join(" ")}<br>
+        = ${formatNumber(answer)}`
+    };
 }
 
-
-// Connect calculate button.
-
-document.getElementById("calculateButton")
-    .addEventListener("click", calculateCombinations);
-
-
-// Allow Enter key to calculate.
-
-document.getElementById("passwordLength")
-    .addEventListener("keydown", function(event) {
-
+document.getElementById("passwordLength").addEventListener(
+    "keydown",
+    function(event) {
         if (event.key === "Enter") {
             calculateCombinations();
         }
-
-    });
-
+    }
+);
 </script>
-
 </body>
 </html>
